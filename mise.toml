@@ -24,7 +24,7 @@ pin        = true
 
 ## Formatter / Linter
 "aqua:mvdan/sh"               = "3.14.1" # Shell formatter
-"aqua:Kampfkarren/selene"     = "0.32.0" # Lua linter
+"aqua:Kampfkarren/selene"     = "0.33.0" # Lua linter
 "aqua:oxc-project/oxc/oxlint" = "latest" # high-performance linter for JavaScript and TypeScript built on the Oxc compiler stack
 "aqua:oxc-project/oxc/oxfmt"  = "latest" # high-performance formatter for the JavaScript ecosystem
-"aqua:crate-ci/typos"         = "1.52.2" # Typo
+"aqua:crate-ci/typos"         = "1.53.0" # Typo
