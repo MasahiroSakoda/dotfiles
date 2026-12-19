@@ -24,7 +24,7 @@ cmd  = ["uvx", "mcp-server-git"]
 
 [ai.mcp.servers.context7]
 type = "remote"
-url  = "https://mcp.contexty.com/mcp"
+url  = "https://mcp.context7.com/mcp"
 
 [ai.mcp.servers.context7.headers]
 CONTEXT7_API_KEY = "${CONTEXT_API_KEY}"

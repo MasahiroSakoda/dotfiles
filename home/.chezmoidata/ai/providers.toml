@@ -145,7 +145,7 @@ apiKey  = "$OPENROUTER_API_KEY"
 name    = "Ollama Cloud"
 api     = "openai-completions"
 npm     = "@ai-sdk/openai-compatible"
-baseUrl = "https:/ollama.com/v1"
+baseUrl = "https://ollama.com/v1"
 apiKey  = "$OLLAMA_API_KEY"
 
   [[ai.providers.ollama.models]]
