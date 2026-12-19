@@ -1,26 +1,11 @@
-[ai.mcp.servers.filesystem]
-type = "local"
-cmd  = ["pnpm", "dlx", "@modelcontextprotocol/server-filesystem@latest"]
+[ai.mcp.servers.github]
+type    = "remote"
+url     = "https://api.githubcopilot.com/mcp/"
+enabled = true
+oauth   = false
 
-[ai.mcp.servers.memory]
-type = "local"
-cmd  = ["pnpm", "dlx", "@modelcontextprotocol/server-memory@latest"]
-
-[ai.mcp.servers.sequential-thinking]
-type = "local"
-cmd  = ["pnpm", "dlx", "@modelcontextprotocol/server-git@latest"]
-
-[ai.mcp.servers.time]
-type = "local"
-cmd  = ["uvx", "mcp-server-time"]
-
-[ai.mcp.servers.fetch]
-type = "local"
-cmd  = ["uvx", "mcp-server-fetch"]
-
-[ai.mcp.servers.git]
-type = "local"
-cmd  = ["uvx", "mcp-server-git"]
+[ai.mcp.servers.github.headers]
+Authorization = "Bearer {env:GITHUB_PAT}"
 
 [ai.mcp.servers.context7]
 type = "remote"
