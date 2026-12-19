@@ -63,9 +63,7 @@ jobs:
           done
       - name: Betterleaks
         continue-on-error: false
-        env:
-          BASE_SHA: ${{ github.event.pull_request.base.sha }}
-        run: betterleaks git --redact --no-banner --log-opts="$BASE_SHA..HEAD" .
+        run: betterleaks git --redact --no-banner --verbose .
       - name: Oxlint
         continue-on-error: true
         run: xargs -0 -r oxlint -- < "$RUNNER_TEMP/js.z"
