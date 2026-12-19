@@ -1,3 +1,12 @@
+[ai.mcp.servers.github]
+type    = "remote"
+url     = "https://api.githubcopilot.com/mcp/"
+enabled = true
+oauth   = false
+
+[ai.mcp.servers.github.headers]
+Authorization = "Bearer {env:GITHUB_PAT}"
+
 [ai.mcp.servers.context7]
 type = "remote"
 url  = "https://mcp.context7.com/mcp"

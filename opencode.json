@@ -59,6 +59,15 @@
     }
   },
   "mcp": {
+    "github": {
+      "type": "remote",
+      "enabled": true,
+      "url": "https://api.githubcopilot.com/mcp/",
+      "oauth": false,
+      "headers": {
+        "Authorization": "Bearer {env:GITHUB_PAT}"
+      }
+    },
     "grep.app": {
       "type": "remote",
       "enabled": true,
