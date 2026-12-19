@@ -275,18 +275,24 @@ dependencies:
 - repo_url: modem-dev/hunk
   name: hunk-review
   host: github.com
-  resolved_commit: 03f7ea41946da29e6e814165af70247fdca03912
-  resolved_ref: v0.25.0
+  resolved_commit: 903dca8e93be7e5c63832af1dd5ff4d1ac89799c
+  resolved_ref: v0.26.0
   version: unknown
   virtual_path: packages/hunk/skills/hunk-review
   is_virtual: true
   package_type: claude_skill
   deployed_files:
   - .agents/skills/hunk-review
+  - .agents/skills/hunk-review/LICENSE
   - .agents/skills/hunk-review/SKILL.md
   deployed_file_hashes:
-    .agents/skills/hunk-review/SKILL.md: sha256:b193a828f295569b3bcfbaf23b0bd5c4b87f7d0252641b868f033a91d6df884e
-  content_hash: sha256:41981a3cdcd62fe3fdad47c788ef64c8dc5b013769669bdef9c1440225498071
+    .agents/skills/hunk-review/LICENSE: sha256:83fee01b5d874e1a0f57be868acdb90167b15963cebc2c9b9b75a27af063f3e6
+    .agents/skills/hunk-review/SKILL.md: sha256:9a935a6b052b135b5cc3463bc82f4ceb8c9e5bba48b74b5c68154147395dacb2
+  content_hash: sha256:c796fafe2e5d10c79c8d113635c2a87701951cabf2cf26cd9923a2319378a9e0
+  carried_licenses:
+  - path: LICENSE
+    source: packages/hunk/LICENSE
+    hash: sha256:83fee01b5d874e1a0f57be868acdb90167b15963cebc2c9b9b75a27af063f3e6
 deployments:
 - kind: uri
   target: lsp
@@ -686,13 +692,22 @@ deployments:
   content_hash: null
 - kind: project-relative
   target: opencode
+  value: .agents/skills/hunk-review/LICENSE
+  runtime: null
+  scope: project
+  owners:
+  - modem-dev/hunk/packages/hunk/skills/hunk-review
+  active_owner: modem-dev/hunk/packages/hunk/skills/hunk-review
+  content_hash: sha256:83fee01b5d874e1a0f57be868acdb90167b15963cebc2c9b9b75a27af063f3e6
+- kind: project-relative
+  target: opencode
   value: .agents/skills/hunk-review/SKILL.md
   runtime: null
   scope: project
   owners:
   - modem-dev/hunk/packages/hunk/skills/hunk-review
   active_owner: modem-dev/hunk/packages/hunk/skills/hunk-review
-  content_hash: sha256:b193a828f295569b3bcfbaf23b0bd5c4b87f7d0252641b868f033a91d6df884e
+  content_hash: sha256:9a935a6b052b135b5cc3463bc82f4ceb8c9e5bba48b74b5c68154147395dacb2
 - kind: project-relative
   target: opencode
   value: .agents/skills/i-have-adhd
