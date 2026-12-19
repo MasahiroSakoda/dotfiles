@@ -51,11 +51,12 @@ notify   = "prefix+o"
   zoom       = "prefix+z"
 
 [ai.keybinds.app]
-leader  = ["ctrl+'"]
+leader  = ["ctrl+x"]
 escape  = ["esc", "ctrl+c"]
 exit    = ["<leader>q"]
 themes  = ["<leader>t"]
-tips    = ["<leader>h"]
+help    = ["<leader>?"]
+tips    = ["<leader>/"]
 suspend = []
 
 [ai.keybinds.history]
@@ -67,6 +68,8 @@ list     = ["alt+s"]
 new      = ["alt+n"]
 rename   = ["alt+r"]
 timeline = ["ctrl+alt+s"]
+prev     = ["<leader>h"]
+next     = ["<leader>l"]
 
 [ai.keybinds.command]
 list = ["alt+c"]
@@ -91,7 +94,7 @@ cycle_backward = ["alt+shift+tab"]
 list = ["alt+shift+m"]
 
 [ai.keybinds.skill]
-list = ["alt+shift+s"]
+list = ["<leader>o"]
 
 [ai.keybinds.edit]
 clear        = ["ctrl+c"]
