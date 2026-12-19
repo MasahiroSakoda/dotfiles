@@ -8,7 +8,7 @@ require("render-markdown").setup({
   },
   latex        = {
     enabled    = true,
-    converter  = "latex2text",
+    converter  = { "utftex" },
     highlight  = "RenderMarkdownMath",
     top_pad    = 0,
     bottom_pad = 0,
