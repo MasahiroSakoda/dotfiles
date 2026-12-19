@@ -256,7 +256,7 @@ Runtime version management tool
 | Tool | Description |
 | :----------- | :-------------- |
 | [pandoc](https://github.com/jgm/pandoc) | Universal markup converter                |
-| [pylatexenc](https://github.com/phfaist/pylatexenc) | LaTeX parser to use `render-markdown.nvim` |
+| [libtexprintf](https://github.com/bartp5/libtexprintf) | LaTeX parser to use `render-markdown.nvim` |
 
 #### Security Tools
 
