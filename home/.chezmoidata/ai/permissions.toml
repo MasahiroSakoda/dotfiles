@@ -17,6 +17,7 @@ agents.permissions.read.deny  = [
   "*.jks",
   "*.keystore",
   "*.kdbx",
+  "*.ovpn",
   "*.tfstate",
   "*.tfstate.*",
   "*.tfvars",
@@ -28,10 +29,17 @@ agents.permissions.read.deny  = [
   "~/.ssh/**",
   "~/.gnupg/**",
   "~/.keys/**",
+  "~/.npmrc",
+  "~/.gem/*",
+  "~/.pypirc",
   # Shell History
+  ".bash_history",
+  ".zsh_history",
+  "fish_history",
   "~/.local/state/bash/history",
   "~/.local/state/zsh/history",
   "~/.local/share/fish/fish_history",
+  ".python_history",
   # Cloud / Infrastructure
   "~/.aws/**",
   "~/.azure/**",
@@ -45,6 +53,10 @@ agents.permissions.read.deny  = [
   "~/Library/Application Support/BraveSoftware/**",
   "~/.config/google-chrome/**",
   "~/.config/BraveSoftware/**",
+  "/etc/letsencrypt/live",
+  "/etc/ssl/private",
+  ".claude/credentials.json",
+  ".claude/mcp.json",
 ]
 
 ################################################################################
@@ -53,6 +65,14 @@ agents.permissions.read.deny  = [
 agents.permissions.write.allow = []
 agents.permissions.write.ask   = []
 agents.permissions.write.deny  = [
+  "/etc/sudoers",
+  # Hosts
+  "/etc/hosts",
+  "/private/etc/hosts",
+  "/etc/shadow",
+  "/private/etc/shadow",
+  "/etc/group",
+  "/etc/gshadow",
   "~/.claude/settings*.json",
   "~/.claude/.credential.json",
   "~/.claude/CLAUDE.md",
@@ -97,7 +117,9 @@ agents.permissions.write.deny  = [
 ################################################################################
 agents.permissions.edit.allow = []
 agents.permissions.edit.ask   = []
-agents.permissions.edit.deny  = []
+agents.permissions.edit.deny  = [
+  ".vscode/tasks.json",
+]
 
 ################################################################################
 # Shell Commands
@@ -215,6 +237,7 @@ agents.permissions.bash.allow = [
 agents.permissions.bash.ask = [
   "rm *",
   "chmod *",
+  "chattr *",
   "wget *",
   "curl *",
   "awk *",
