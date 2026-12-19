@@ -1,27 +1,3 @@
-[ai.mcp.servers.filesystem]
-type = "local"
-cmd  = ["pnpm", "dlx", "@modelcontextprotocol/server-filesystem@latest"]
-
-[ai.mcp.servers.memory]
-type = "local"
-cmd  = ["pnpm", "dlx", "@modelcontextprotocol/server-memory@latest"]
-
-[ai.mcp.servers.sequential-thinking]
-type = "local"
-cmd  = ["pnpm", "dlx", "@modelcontextprotocol/server-git@latest"]
-
-[ai.mcp.servers.time]
-type = "local"
-cmd  = ["uvx", "mcp-server-time"]
-
-[ai.mcp.servers.fetch]
-type = "local"
-cmd  = ["uvx", "mcp-server-fetch"]
-
-[ai.mcp.servers.git]
-type = "local"
-cmd  = ["uvx", "mcp-server-git"]
-
 [ai.mcp.servers.context7]
 type = "remote"
 url  = "https://mcp.context7.com/mcp"
