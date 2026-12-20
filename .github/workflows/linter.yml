@@ -63,7 +63,7 @@ jobs:
           done
       - name: Betterleaks
         continue-on-error: false
-        run: betterleaks git --redact --no-banner --verbose .
+        run: betterleaks git --redact --no-banner --config .betterleaks.toml .
       - name: Oxlint
         continue-on-error: true
         run: xargs -0 -r oxlint -- < "$RUNNER_TEMP/js.z"
