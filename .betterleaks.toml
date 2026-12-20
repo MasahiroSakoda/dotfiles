@@ -1,11 +1,10 @@
 title = "Dotfiles Betterleaks Configuration"
 
+# Allow immutable action SHA pinning in GitHub workflow uses lines.
+filter = '''
+matchesAny(attributes["path"], [`^\.github/workflows/.*\.ya?ml$`]) &&
+matchesAny(finding.line, [`^\s*uses:\s*[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+(?:/[A-Za-z0-9_.-]+)*@[a-f0-9]{40}(\s*#.*)?\s*$`])
+'''
+
 [extend]
 useDefault = true
-
-[[allowlists]]
-description = "Allow immutable action SHA pinning in GitHub workflow uses lines"
-condition   = "AND"
-regexTarget = "line"
-paths       = ['''^\.github/workflows/.*\.ya?ml$''']
-regexes     = ['''^\s*uses:\s*[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+(?:/[A-Za-z0-9_.-]+)*@[a-f0-9]{40}(\s*#.*)?\s*$''']

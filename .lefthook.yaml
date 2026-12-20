@@ -6,7 +6,10 @@ pre-commit:
         parallel: true
         jobs:
           - name: betterleaks
-            run: betterleaks git --pre-commit --staged --redact --no-banner --verbose
+            run: |
+              set -o pipefail
+              git diff --cached --no-ext-diff --no-textconv --no-color --src-prefix=a/ --dst-prefix=b/ |
+                betterleaks stdin --git-diff --redact --no-banner --config .betterleaks.toml
     - name: CI / CD
       group:
         parallel: false
