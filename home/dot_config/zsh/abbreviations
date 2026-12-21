@@ -1,8 +1,8 @@
 # -*-mode:zsh-*- vim:ft=zsh
 # Abbreviations
 
-abbr h="tv zsh-history"
-abbr tl="tv tldr"
+abbr h="sed '1!G;h;$!d' ${HISTFILE:-${HOME}/.zsh_history}"
+abbr tl="tldr --list | fzf --ansi --color --preview 'tldr {1} --color always'"
 abbr cl="clear"
 abbr x="exit"
 abbr vim="nvim"
@@ -33,20 +33,17 @@ abbr .5="cd ../../../../../"
 #
 ### Git
 abbr g="git"
-abbr gr="tv git-repos"
-abbr gn="tv nvim-plugins"
+abbr gr="fd -g .git -HL -t d -d 10 --prune (git config --get-all ghq.root) | sed 's/.git\/\$//' | fzf --ansi --color --preview 'bat --style=header-filename,grid --language=md --color=always {}/README.md || echo \'No README\''"
 abbr gs="git status"
-abbr gl="git log --all --graph"
+abbr gl="git log --oneline --color | fzf --ansi --preview 'git show --color (echo {} | awk {print $1})'"
 abbr gmv="git mv --verbose"
 
 abbr gd="git diff"
-abbr gdf="tv git-diff"
 abbr ga="git add --verbose"
 abbr grm="git rm"
 abbr gsw="git switch"
 abbr gco="git checkout"
-abbr gbr="tv git-branch"
-abbr gI="tv git-ignore"
+abbr gb="git branch"
 
 abbr gf="git fetch origin"
 abbr gpl="git pull origin"
@@ -58,11 +55,9 @@ abbr grbc="git rebase --continue"
 abbr grbi="git rebase --interactive"
 abbr grbs="git rebase --skip"
 
-abbr gt="tv git-tags"
+abbr gt="git tag --list --sort -version:refname | fzf --ansi --preview 'git show --color {}'"
 abbr gta="git tag --annotate"
 abbr gts="git tag --sign"
-
-abbr gw="tv git-worktrees"
 
 ### Jujutsu (jj)
 
@@ -84,32 +79,21 @@ abbr ji="jj git init"
 abbr jgf="jj git fetch"
 abbr jgp="jj git push"
 
-abbr jb="tv jj-bookmark"
-abbr jd="tv jj-diff"
-abbr jl="tv jj-log"
-abbr jr="tv jj-remotes"
-abbr jw="tv jj-workspaces"
-
 ## GitHub CLI
 abbr ghd="gh dash"
 abbr ghg="gh graph"
 abbr ghn="gh notify"
 abbr ghm="gh markdown-preview"
 abbr ghp="gh poi"
-abbr ghi="tv gh-issues"
-abbr ghp="tv gh-prs"
-abbr ghr="tv gh-repos"
-
-### Agent Skills via GitHub CLI
-abbr ghs="tv skills"
-abbr ghss="gh skill search"
-abbr ghsp="gh skill preview"
-abbr ghsi="gh skill install"
-abbr ghsu="gh skill update"
+abbr ghi="gh issue list --search 'is:open involves:@me' --limit 50 --json number,title,author,labels,comments,createdAt,updatedAt | jq -r '.[] | [\"\u001b[1;36m\(.number)\u001b[0m\", \"\u001b[34m\(.author.name)\u001b[0m\", \"\(.title)", "\u001b[31m \(.comments | length)\u001b[0m\", ([.labels[] | .name] | join(\",\"))] | @tsv' | column -t -s (printf '\t') | fzf --ansi --color --header '  My Issues' --preview 'gh issue view {1} | bat --style=grid --language=md --color=always'"
+abbr ghp="gh pr list --search 'is:open involves:@me' --limit 50 --json number,headRepository,title,author,labels,createdAt,updatedAt | jq -r '.[] | [\"\u001b[1;36m\(.number)\u001b[0m\", \"\u001b[34m\(.headRepository.name)\u001b[0m\", \"\(.title)\", \"\u001b[31m \(.comments | length)\u001b[0m\", ([.labels[] | .name] | join(\",\"))] | @tsv' | column -t -s (printf '\t') | fzf --ansi --color --header ' My PRs' --preview 'gh pr view {1} | bat --style=grid --language=md --color=always'"
+abbr ghr="gh api user/repos?affiliation=owner&sort=updated --paginate --cache 1h | jq -r '.[] | [\"\u001b[34m\(.full_name)\u001b[0m\", .language // \"-\", \"\u001b[36m\(.license // {} | .key // \"-\")\u001b[0m\", \"\u001b[33m \(.stargazers_count)\u001b[0m\", \"\u001b[31m \(.open_issues_count // \"0\")\u001b[0m\", \"\(.description)\" // \"-\"] | @tsv' | column -t -s (printf '\t') | fzf --ansi --color --header ' Owned' --preview 'gh repo view {1} | bat --style=grid --language=md --color=always'"
+abbr ghs="gh api user/starred --paginate --cache 1h | jq -r '.[] | [\"\u001b[34m\(.full_name)\u001b[0m\", .language // \"-\", \"\u001b[36m\(.license // {} | .key // \"-\")\u001b[0m\", \"\u001b[33m \(.stargazers_count)\u001b[0m\", \"\u001b[31m \(.open_issues_count // \"0\")\u001b[0m\", \"\(.description)\" // \"-\"] | @tsv' | column -t -s (printf '\t') | fzf --ansi --color --header ' Starred' --preview 'gh repo view {1} | bat --style=grid --language=md --color=always'"
 
 # mise
-abbr m="tv mise-tools"
-abbr mt="tv mise-tasks"
+abbr mi="mise ls --installed | fzf --ansi --color --header ' Installed' --preview 'mise tool {} --json | yq -p json -o yaml | bat --style=grid --language=yaml --color=always'"
+abbr mr="mise registry | fzf --ansi --color --header ' Registered' --preview 'mise tool {} --json | yq -p json -o yaml | bat --style=grid --language=yaml --color=always'"
+abbr mt="mise task ls --no-header | fzf --ansi --color --header ' Tasks' --preview 'mise task info {}'"
 
 ## Node.js
 ### pnpm
@@ -135,5 +119,3 @@ abbr pC="pnpm audit signatures"
 ## AI agents
 abbr oc="opencode"
 abbr ocm="opencode mini"
-
-abbr ov="tv obsidian-vaults"
