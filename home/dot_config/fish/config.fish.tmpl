@@ -62,8 +62,8 @@ set -x __done_min_cmd_duration 60000  # default: 5000 ms
 bind ctrl-c cancel-commandline
 
 # Fish abbreviations
-abbr -a -- h  "tv fish-history"
-abbr -a -- tl "tv tldr"
+abbr -a -- h  "fish -c 'history' | fzf --ansi --color"
+abbr -a -- tl "tldr --list | fzf --ansi --color --preview 'tldr {1} --color always'"
 abbr -a -- cl "clear"
 abbr -a -- x  "exit"
 
@@ -94,20 +94,17 @@ abbr -a -- .5 "cd ../../../../../"
 #
 ### Git: g*
 abbr -a -- g   "git"
-abbr -a -- gr  "tv git-repos"
-abbr -a -- gn  "tv nvim-plugins"
+abbr -a -- gr  "fd -g .git -HL -t d -d 10 --prune (git config --get-all ghq.root) | sed 's/.git\/\$//' | fzf --ansi --color --preview 'bat --style=header-filename,grid --language=md --color=always {}/README.md || echo \'No README\''"
 abbr -a -- gs  "git status"
-abbr -a -- gl  "tv git-log"
+abbr -a -- gl  "git log --oneline --color | fzf --ansi --preview 'git show --color (echo {} | awk {print $1})'"
 abbr -a -- gmv "git mv --verbose"
 
 abbr -a -- gd  "git diff"
-abbr -a -- gdf "tv git-diff"
 abbr -a -- ga  "git add --verbose"
 abbr -a -- grm "git rm"
 abbr -a -- gsw "git switch"
 abbr -a -- gco "git checkout"
-abbr -a -- gbr "tv git-branch"
-abbr -a -- gI  "tv git-ignore"
+abbr -a -- gb  "git branch"
 
 abbr -a -- gf  "git fetch origin"
 abbr -a -- gpl "git pull origin"
@@ -119,11 +116,9 @@ abbr -a -- grbc "git rebase --continue"
 abbr -a -- grbi "git rebase --interactive"
 abbr -a -- grbs "git rebase --skip"
 
-abbr -a -- gt  "tv git-tags"
+abbr -a -- gt  "git tag --list --sort -version:refname | fzf --ansi --preview 'git show --color {}'"
 abbr -a -- gta "git tag --annotate"
 abbr -a -- gts "git tag --sign"
-
-abbr -a -- gw  "tv git-worktrees"
 
 ### Jujutsu (jj)
 
@@ -145,39 +140,21 @@ abbr -a -- ji  "jj git init"
 abbr -a -- jgf "jj git fetch"
 abbr -a -- jgp "jj git push"
 
-abbr -a -- jb "tv jj-bookmark"
-abbr -a -- jd "tv jj-diff"
-abbr -a -- jl "tv jj-log"
-abbr -a -- jr "tv jj-remotes"
-abbr -a -- jw "tv jj-workspaces"
-
 ### GitHub CLI: gh*
 abbr -a -- ghd "gh dash"
 abbr -a -- ghg "gh graph"
 abbr -a -- ghn "gh notify"
 abbr -a -- ghm "gh markdown-preview"
 abbr -a -- ghp "gh poi"
-abbr -a -- ghi "tv gh-issues"
-abbr -a -- ghp "tv gh-prs"
-abbr -a -- ghr "tv gh-repos"
-
-#### Agent Skills via GitHub CLI
-abbr -a -- ghs  "tv skills"
-abbr -a -- ghss "gh skill search"
-abbr -a -- ghsp "gh skill preview"
-abbr -a -- ghsi "gh skill install"
-abbr -a -- ghsu "gh skill update"
-
-## Docker
-abbr -a -- dc "tv docker-compose"
-abbr -a -- dC "tv docker-containers"
-abbr -a -- di "tv docker-images"
-abbr -a -- dn "tv docker-networks"
-abbr -a -- dv "tv docker-volumes"
+abbr -a -- ghi "gh issue list --search 'is:open involves:@me' --limit 50 --json number,title,author,labels,comments,createdAt,updatedAt | jq -r '.[] | [\"\u001b[1;36m\(.number)\u001b[0m\", \"\u001b[34m\(.author.name)\u001b[0m\", \"\(.title)", "\u001b[31m \(.comments | length)\u001b[0m\", ([.labels[] | .name] | join(\",\"))] | @tsv' | column -t -s (printf '\t') | fzf --ansi --color --header '  My Issues' --preview 'gh issue view {1} | bat --style=grid --language=md --color=always'"
+abbr -a -- ghp "gh pr list --search 'is:open involves:@me' --limit 50 --json number,headRepository,title,author,labels,createdAt,updatedAt | jq -r '.[] | [\"\u001b[1;36m\(.number)\u001b[0m\", \"\u001b[34m\(.headRepository.name)\u001b[0m\", \"\(.title)\", \"\u001b[31m \(.comments | length)\u001b[0m\", ([.labels[] | .name] | join(\",\"))] | @tsv' | column -t -s (printf '\t') | fzf --ansi --color --header ' My PRs' --preview 'gh pr view {1} | bat --style=grid --language=md --color=always'"
+abbr -a -- ghr "gh api user/repos?affiliation=owner&sort=updated --paginate --cache 1h | jq -r '.[] | [\"\u001b[34m\(.full_name)\u001b[0m\", .language // \"-\", \"\u001b[36m\(.license // {} | .key // \"-\")\u001b[0m\", \"\u001b[33m \(.stargazers_count)\u001b[0m\", \"\u001b[31m \(.open_issues_count // \"0\")\u001b[0m\", \"\(.description)\" // \"-\"] | @tsv' | column -t -s (printf '\t') | fzf --ansi --color --header ' Owned' --preview 'gh repo view {1} | bat --style=grid --language=md --color=always'"
+abbr -a -- ghs "gh api user/starred --paginate --cache 1h | jq -r '.[] | [\"\u001b[34m\(.full_name)\u001b[0m\", .language // \"-\", \"\u001b[36m\(.license // {} | .key // \"-\")\u001b[0m\", \"\u001b[33m \(.stargazers_count)\u001b[0m\", \"\u001b[31m \(.open_issues_count // \"0\")\u001b[0m\", \"\(.description)\" // \"-\"] | @tsv' | column -t -s (printf '\t') | fzf --ansi --color --header ' Starred' --preview 'gh repo view {1} | bat --style=grid --language=md --color=always'"
 
 ## mise
-abbr -a -- mi "tv mise-tools"
-abbr -a -- mt "tv mise-tasks"
+abbr -a -- mi "mise ls --installed | fzf --ansi --color --header ' Installed' --preview 'mise tool {} --json | yq -p json -o yaml | bat --style=grid --language=yaml --color=always'"
+abbr -a -- mr "mise registry | fzf --ansi --color --header ' Registered' --preview 'mise tool {} --json | yq -p json -o yaml | bat --style=grid --language=yaml --color=always'"
+abbr -a -- mt "mise task ls --no-header | fzf --ansi --color --header ' Tasks' --preview 'mise task info {}'"
 
 ### Node.js
 #### pnpm: p*
@@ -203,9 +180,6 @@ abbr -a -- pC "pnpm audit signatures"
 ## AI agents
 abbr -a -- oc  "opencode"
 abbr -a -- ocm "opencode mini"
-
-# Obsidian
-abbr -a -- ov "tv obsidian-vaults"
 
 {{- /*
 # @fish-lsp-disable 7001
