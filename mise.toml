@@ -11,7 +11,7 @@ pin        = true
 
 ## GitHub Actions
 "aqua:suzuki-shunsuke/pinact" = "5.0.2"  # Version Pinner for GitHub Actions
-"github:jdx/arbitre"      = "v3.0.0"  # :octocat: Static checker for GitHub Actions workflow files
+"github:jdx/arbitre"          = "3.0.0"  # Execute locally, lint, and fix GitHub Actions workflows
 
 ## Git
 "aqua:evilmartians/lefthook" = "2.3.3" # Fast and powerful Git hooks manager for any type of projects.

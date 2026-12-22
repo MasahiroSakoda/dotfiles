@@ -28,6 +28,7 @@ extend-ignore-re = [
   gpg       = "gpg"
   dotfiles  = "dotfiles"
   mise      = "mise"
+  arbitre   = "arbitre"
   database  = "database"
   npm       = "npm"
   dotenv    = "dotenv"

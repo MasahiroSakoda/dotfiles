@@ -13,7 +13,7 @@ concurrency:
   # synchronize fires on every push, so drop superseded runs.
   cancel-in-progress: true
 jobs:
-  jactionlint:
+  arbitre:
     name: static check for GitHub Actions workflows
     runs-on: ubuntu-26.04
     timeout-minutes: 10
@@ -24,5 +24,5 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - name: Run jactionlint
+      - name: Run arbitre
         uses: jdx/arbitre@89e2bcc95c89e7d4509061a19636c436f808a726 # v3.0.0
