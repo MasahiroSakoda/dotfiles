@@ -7,7 +7,7 @@
           - ".github/pull_request_template.md"
           - ".github/CODEOWDERS"
           - ".github/labeler.yml"
-          - ".github/jactionlint.yml"
+          - ".github/arbitre.yml"
 "Deps 📦️":
   - changed-files:
       - any-glob-to-any-file:

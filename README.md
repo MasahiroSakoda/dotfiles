@@ -240,7 +240,7 @@ Runtime version management tool
 | [oxlint](https://github.com/oxc-project/oxc) | Linter for JS / TS |
 | [ruff](https://github.com/astral-sh/ruff) | Python Linter / Formatter |
 | [tombi](https://github.com/tombi-toml/tombi) | TOML Linter / Formatter / Language Server |
-| [jactionlint](https://github.com/jdx/jactionlint) | Static checker for GitHub Actions workflow files |
+| [arbitre](https://github.com/jdx/arbitre) | Static checker for GitHub Actions workflow files |
 | [hadolint](https://github.com/hadolint/hadolint) | Dockerfile Linter |
 | [golangci-lint](https://github.com/golangci/golangci-lint) | Go Linter aggregator |
 | [checkmake](https://github.com/mrtazz/checkmake) | Makefile Linter |
