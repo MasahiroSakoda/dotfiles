@@ -24,6 +24,8 @@ trusted_config_paths = [
   {{ joinPath .git.ghq_root .git.user | quote }},
 ]
 
+lockfile_platforms = ["linux-x64", "linux-arm64", "macos-arm64"]
+
 experimental       = true
 lockfile           = true
 pin                = true
@@ -69,10 +71,10 @@ compile = false
 # Runtime & Languages
 "core:rust"    = "1"
 "core:node"    = "26"
-"core:bun"     = "1.4.5"
+"core:bun"     = "1"
 "core:go"      = "1"
 "core:python"  = "3.15"
-"core:ruby"    = "4.0.10"
+"core:ruby"    = "4"
 
 # Build Tools
 "aqua:Kitware/CMake" = "4.5.2" # the cross-platform, open-source build system
