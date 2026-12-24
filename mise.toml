@@ -1,6 +1,8 @@
 [settings]
 minimum_release_age  = "3d"
 
+lockfile_platforms = ["linux-x64", "linux-arm64", "macos-arm64"]
+
 gpg_verify = true  # Use gpg to verify all tool signatures
 lockfile   = true
 pin        = true

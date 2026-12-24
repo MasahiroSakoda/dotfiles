@@ -24,6 +24,8 @@ trusted_config_paths = [
   {{ joinPath .git.ghq_root .git.user | quote }},
 ]
 
+lockfile_platforms = ["linux-x64", "linux-arm64", "macos-arm64"]
+
 experimental       = true
 lockfile           = true
 pin                = true
