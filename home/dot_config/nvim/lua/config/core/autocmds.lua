@@ -36,7 +36,7 @@ vim.api.nvim_create_autocmd({ "VimEnter", "FileType", "BufEnter", "WinEnter" }, 
 -- Highlight on yanked range
 vim.api.nvim_create_autocmd("TextYankPost", {
   group    = augroup("HighlightOnYank"),
-  callback = function() vim.hl.on_yank({ higroup = "IncSearch", timeout = 100 }) end,
+  callback = function() vim.hl.hl_op({ higroup = "IncSearch", timeout = 100 }) end,
 })
 
 -- Warn Unicode invisible characters
