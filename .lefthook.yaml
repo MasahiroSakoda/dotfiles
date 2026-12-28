@@ -9,13 +9,13 @@ pre-commit:
             run: |
               set -o pipefail
               git diff --cached --no-ext-diff --no-textconv --no-color --src-prefix=a/ --dst-prefix=b/ |
-                betterleaks stdin --git-diff --redact --no-banner --config .betterleaks.toml
+                mise exec -- betterleaks stdin --git-diff --redact --no-banner --config .betterleaks.toml
     - name: CI / CD
       group:
         parallel: false
         jobs:
           - name: arbitre
-            run: arbitre {staged_files}
+            run: mise exec -- arbitre --profile pedantic --shellcheck= {staged_files}
             stage_fixed: true
             glob:
               - ".github/workflows/*.{yml,yaml}"
@@ -25,7 +25,7 @@ pre-commit:
         parallel: true
         jobs:
           - name: rumdl
-            run: rumdl check --diff {staged_files}
+            run: mise exec -- rumdl check --diff {staged_files}
             glob: ["*.{md,mdx}"]
             exclude:
               [
@@ -37,23 +37,23 @@ pre-commit:
                 ".opencode/commands/caveman-*"
               ]
           - name: oxfmt
-            run: oxfmt --no-error-on-unmatched-pattern {staged_files}
+            run: mise exec -- oxfmt --no-error-on-unmatched-pattern {staged_files}
             glob: ["*.{js,jsx,ts,tsx,vue,svelte,astro,json,jsonc,yml,yaml}"]
             exclude: ["**/symlink_*", "**/modify_*", "**/remove_*", ".agents/skills/**", "apm.yml", "apm.lock.yaml"]
           - name: tombi
-            run: tombi lint --quiet {staged_files}
+            run: mise exec -- tombi lint --quiet {staged_files}
             glob: ["*.toml"]
             exclude: ["**/symlink_*", "**/modify_*", "**/remove_*", ".agents/skills/**"]
           - name: shfmt
-            run: shfmt -d --apply-ignore {staged_files}
+            run: mise exec -- shfmt -d --apply-ignore {staged_files}
             glob: ["*.sh", "*.bash", "*.zsh"]
             exclude: ["**/symlink_*", "**/modify_*", "**/remove_*", ".agents/skills/**"]
           - name: shellcheck
-            run: shellcheck {staged_files}
+            run: mise exec -- shellcheck {staged_files}
             glob: ["*.sh", "*.bash", "*.zsh"]
             exclude: ["**/symlink_*", "**/modify_*", "**/remove_*", ".agents/skills/**"]
           - name: typos
-            run: typos {staged_files}
+            run: mise exec -- typos {staged_files}
             glob: ["*"]
             exclude: ["**/*.age", "**/symlink_*", "**/modify_*", "**/remove_*", ".agents/**"]
           - name: test
@@ -69,6 +69,8 @@ pre-commit:
         jobs:
           - name: apm audit
             run: |
-              apm prune
-              for file in {staged_files}; do apm audit --file $file || apm audit --strip; done
+              mise exec -- apm prune
+              for file in {staged_files}; do
+                mise exec -- apm audit --file $file || mise exec -- apm audit --strip
+              done
             glob: [".agents/**", ".claude/**", ".codex/**", ".gemini/**", ".opencode/**"]
