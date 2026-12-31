@@ -17,31 +17,67 @@
       ".opencode"
     ]
   },
-  "instructions": ["AGENTS.md"],
+  "instructions": [
+    "AGENTS.md"
+  ],
   "default_agent": "build",
   "agent": {
-    "plan": { "disable": true },
+    "plan": {
+      "disable": true
+    },
     "build": {
       "disable": false,
       "permissions": [
-        { "action": "memory_*", "resource": "*", "effect": "allow" },
-        { "action": "context7_*", "resource": "*", "effect": "allow" },
-        { "action": "gh_grep_*", "resource": "*", "effect": "allow" }
+        {
+          "action": "memory_*",
+          "resource": "*",
+          "effect": "allow"
+        },
+        {
+          "action": "context7_*",
+          "resource": "*",
+          "effect": "allow"
+        },
+        {
+          "action": "gh_grep_*",
+          "resource": "*",
+          "effect": "allow"
+        }
       ]
     },
     "general": {
       "disable": false,
       "permissions": [
-        { "action": "memory_*", "resource": "*", "effect": "allow" },
-        { "action": "context7_*", "resource": "*", "effect": "allow" },
-        { "action": "gh_grep_*", "resource": "*", "effect": "allow" }
+        {
+          "action": "memory_*",
+          "resource": "*",
+          "effect": "allow"
+        },
+        {
+          "action": "context7_*",
+          "resource": "*",
+          "effect": "allow"
+        },
+        {
+          "action": "gh_grep_*",
+          "resource": "*",
+          "effect": "allow"
+        }
       ]
     },
     "explore": {
       "disable": false,
       "permissions": [
-        { "action": "edit", "resource": "*", "effect": "deny" },
-        { "action": "gh_grep_*", "resource": "*", "effect": "allow" }
+        {
+          "action": "edit",
+          "resource": "*",
+          "effect": "deny"
+        },
+        {
+          "action": "gh_grep_*",
+          "resource": "*",
+          "effect": "allow"
+        }
       ]
     },
     "scout": {
@@ -50,8 +86,16 @@
     "auditor": {
       "disable": false,
       "permissions": [
-        { "action": "edit", "resource": "*", "effect": "deny" },
-        { "action": "gh_grep_*", "resource": "*", "effect": "allow" }
+        {
+          "action": "edit",
+          "resource": "*",
+          "effect": "deny"
+        },
+        {
+          "action": "gh_grep_*",
+          "resource": "*",
+          "effect": "allow"
+        }
       ]
     },
     "translator": {
@@ -77,6 +121,74 @@
       "type": "remote",
       "enabled": true,
       "url": "https://mcp.context7.com/mcp"
+    }
+  },
+  "lsp": {
+    "rumdl": {
+      "command": [
+        "rumdl",
+        "server"
+      ],
+      "extensions": [
+        ".md",
+        ".mdx"
+      ]
+    },
+    "jsonls": {
+      "command": [
+        "vscode-json-languageserver",
+        "--stdio"
+      ],
+      "extensions": [
+        ".json",
+        ".jsonc"
+      ]
+    },
+    "yamlls": {
+      "command": [
+        "yaml-language-server",
+        "--stdio"
+      ],
+      "extensions": [
+        ".yaml",
+        ".yml"
+      ]
+    },
+    "tombi": {
+      "command": [
+        "tombi",
+        "lsp"
+      ],
+      "extensions": [
+        ".toml"
+      ]
+    },
+    "bash-language-server": {
+      "command": [
+        "bash-language-server",
+        "server"
+      ],
+      "extensions": [
+        ".bash",
+        ".sh"
+      ]
+    },
+    "fish-lsp": {
+      "command": [
+        "fish-lsp",
+        "start"
+      ],
+      "extensions": [
+        ".fish"
+      ]
+    },
+    "lua-language-server": {
+      "command": [
+        "lua-language-server"
+      ],
+      "extensions": [
+        ".lua"
+      ]
     }
   }
 }

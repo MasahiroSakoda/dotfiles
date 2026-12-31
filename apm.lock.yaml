@@ -1,5 +1,5 @@
 lockfile_version: '4'
-apm_version: 0.40.0
+apm_version: 1.0.0
 manifest_targets:
 - opencode
 dependencies:
@@ -20,6 +20,14 @@ dependencies:
     .agents/skills/i-have-adhd/agents/gemini.toml: sha256:5108a6123beb9df24846e0dd3f902c652d18522dfbc56e5762032ea383041c62
     .agents/skills/i-have-adhd/agents/openai.yaml: sha256:2c51291283dcefdca43ca6b0c08172f225c7c26a9783ec444d6bdfa51ca96f8f
   content_hash: sha256:038b462c2c10b43e40c02d9dc760bafddd8e9c8a2d15e98571f6705decea72c8
+  native_plugin:
+    name: i-have-adhd
+    root: .agents/plugins/i-have-adhd
+    fingerprint: sha256:4f51640a13cb846d2da4bcfeb9374dfad9ea6a5836c7eb4f6676e839989f46ba
+    marketplace:
+      name: apm-p-8cc60d67
+      path: ./.agents/plugins
+  native_declared: []
 - repo_url: dietrichgebert/ponytail
   materialization_repo_url: DietrichGebert/ponytail
   name: ponytail
